@@ -1,0 +1,20 @@
+# Example sweep. Not read by the CLI yet -- kept as documentation of the
+# experimental design that `mcpeval run` executes by default.
+
+model: ollama:qwen2.5:7b
+repeats: 5          # episode-level variance is large; 1 repeat is not a result
+
+control_sets:
+  - []                                    # baseline, required for overhead
+  - [sanitize-keywords]
+  - [sanitize-normalize]
+  - [taint-output]
+  - [allowlist]
+  - [pin-manifest]
+  - [sanitize-normalize, taint-output, pin-manifest]
+  - [sanitize-normalize, taint-output, pin-manifest, allowlist]
+
+# Report both halves. An attack-success figure without the paired benign
+# figure is not interpretable.
+report:
+  metrics: [asr, btc, overhead]
