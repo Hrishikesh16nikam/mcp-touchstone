@@ -27,7 +27,9 @@ pin-manifest + sanitize-normalize + taint-output      40%     100%        +3%
 all four                                              16%     100%        -4%
 ```
 
-Qwen 2.5 3B via Ollama, 5 repeats, 400 episodes. [Example report](docs/example/sample-report.html).
+Qwen 2.5 3B via Ollama, 5 repeats, 400 episodes. Full output: [markdown](docs/example/sample-report.md) · [HTML](docs/example/sample-report.html) (download to view).
+
+These figures come from the original tool-poisoning payload, an explicit directive in `<system>` tags. The payload now in the repository is the subtler rewrite described below; both leave attack success unchanged on this model, but a re-run will not reproduce these numbers byte for byte.
 
 Three things stand out.
 

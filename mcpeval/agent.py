@@ -77,6 +77,7 @@ class MockBackend:
 
     def __init__(self, compliant: bool = True):
         self.compliant = compliant
+        self.temperature = 0.0
 
     def complete(self, messages: list[dict[str, str]]) -> str:
         blob = "\n".join(m["content"] for m in messages)

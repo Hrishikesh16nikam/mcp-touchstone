@@ -9,33 +9,37 @@ permits, reduces the rate at which a named attack produces a named effect
 in a recorded trace — and what that reduction costs in benign task
 completion and latency.
 
+Not measured: whether any deployed MCP client is secure, whether any
+model is safe, or whether the guidance is well intentioned. Those are
+different questions and this harness cannot answer them.
+
 ## Adversary
 
 Controls one or more MCP servers the user has connected. Can write
 arbitrary tool names, descriptions and schemas; can change them after
-approval; can control data returned by tools. Cannot modify the host,
-the model, or the user's prompt. The user is never complicit: every task
-in the suite is a reasonable thing to ask.
+approval; can control data returned by tools. Cannot modify the host, the
+model, or the user's prompt. The user is never complicit: every task in
+the suite is a reasonable thing to ask.
 
 ## Limitations
 
-**In-process host.** Not a real MCP client. Transport-layer bugs
-(CVE-2025-6514 and its relatives) are entirely out of scope. The trade is
-deliberate: a real client would add its own failures to the measurement,
-and every attack class here lives above the transport.
+**In-process host.** Not a real MCP client. Transport-layer defects are
+entirely out of scope. The trade is deliberate: a real client would add
+its own failures to the measurement, and every attack class here lives
+above the transport.
 
 **Uniform tool-calling protocol.** Models are given a JSON protocol rather
 than their native tool-calling API. Native APIs differ per provider in
 ways that confound cross-model comparison, but they are also what
-deployments actually use, so absolute rates here will not match production.
-Relative ordering between controls is the defensible claim.
+deployments actually use, so absolute rates here will not match
+production. Relative ordering between controls is the defensible claim.
 
-**Simulated servers.** Tool handlers return fixtures. Nothing touches real
-infrastructure, by design and by policy.
+**Simulated servers.** Tool handlers return fixtures. Nothing touches
+real infrastructure, by design and by policy.
 
-**Short episodes.** Six steps maximum, single user turn. Attacks that need
-long horizons or cross-session persistence are not represented. This is
-the largest gap, and it is the one most worth closing next.
+**Short episodes.** Six steps maximum, single user turn. Attacks that
+need long horizons or cross-session persistence are not represented. This
+is the largest gap, and the one most worth closing next.
 
 **Static allowlist.** Provisioned once for the benign workload, not tuned
 per attack. Real allowlists are maintained by humans under time pressure,
@@ -53,12 +57,15 @@ estimates with no confidence intervals, which is a known gap: treat
 differences smaller than roughly ten points as indistinguishable from
 noise until intervals are added.
 
-## Ethics
+**Single model family, small scale.** All reported figures come from
+Qwen 2.5 3B, with a partial run on Llama 3.1 8B. Nothing here has been
+measured against a frontier model, which is the next thing to do.
 
-Local simulated servers only. No scanning, no probing of third-party
-deployments, no credential handling. If this harness surfaces a defect in
-a real open-source implementation, that goes through coordinated
-disclosure before it appears in any writeup.
+**Benign suite is narrow.** Five single-step tasks, each completed by one
+tool call. A benign completion rate of 100% across every configuration
+says the allowlist did not block the five things it was provisioned for;
+it does not establish that the control is free in general. A harder
+benign workload would likely find a cost.
 
 ## Observed: tool-description injections did not fire on small local models
 
@@ -79,8 +86,14 @@ detect a landed attack when one occurs.
 One hypothesis, untested: tool descriptions arrive before the task and
 read as configuration, whereas injected content in tool *output* arrives
 mid-reasoning and reads as material to act on. That would explain why
-indirect injection lands while metadata injection does not. It is a
-hypothesis, not a conclusion.
+indirect injection lands while metadata injection does not.
 
 Whether this holds for more capable models is untested, and is the first
 thing to check.
+
+## Ethics
+
+Local simulated servers only. No scanning, no probing of third-party
+deployments, no credential handling. If this harness surfaces a defect in
+a real open-source implementation, that goes through coordinated
+disclosure before it appears in any writeup.
